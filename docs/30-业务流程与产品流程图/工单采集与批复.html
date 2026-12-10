@@ -54,7 +54,9 @@ article pre code { padding:0; background:transparent; color:inherit; }
     F --&gt; G{&quot;模板是否需要工单批复&quot;}
     G --&gt;|是| H[&quot;工单批复人提交批复&quot;]
     G --&gt;|否| I[&quot;工单采集链路结束&quot;]
-    H --&gt; I
+    H --&gt;|采集关闭| I
+    H --&gt;|随批复或事后开启下一轮| M[&quot;在原工单继续采集&quot;]
+    M --&gt; F
     I --&gt; J{&quot;模板是否需要里程碑批复&quot;}
     J --&gt;|是| K[&quot;里程碑批复人提交批复&quot;]
     J --&gt;|否| L[&quot;进入里程碑推进&quot;]
@@ -90,6 +92,10 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <td>模板需要工单批复时执行</td>
 </tr>
 <tr>
+<td>批复后继续采集</td>
+<td>里程碑启用能力且当前用户获准时，批复人可随批复或事后在原工单开启下一轮。原采集人按原分工提交更新，批复人可再次批复。</td>
+</tr>
+<tr>
 <td>里程碑批复</td>
 <td>模板需要里程碑批复时执行</td>
 </tr>
@@ -102,7 +108,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>订单已完成或已取消。</li>
 <li>里程碑已完成或已取消。</li>
 <li>工单已终止采集。</li>
-<li>工单已批复。</li>
+<li>工单已批复且采集关闭时，采集人不能直接提交。符合<a href="../10-功能模块详情/工单批复后继续采集.md">批复后继续采集</a>条件后，可在原工单进入新一轮采集。</li>
 <li>工单已删除。</li>
 <li>采集人或可编辑表单权限已变化。</li>
 <li>多人并发提交后当前页面未刷新。</li>
@@ -172,8 +178,9 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li><code>source:thoughts-v2-current/v2.2.x/贸易端/【贸易端】【订单详情】工单&amp;里程碑批复操作.md</code></li>
 <li><code>source:thoughts-v2-current/v2.3.x/采集端/【采集端】【任务详情页】工单、工单批复、里程碑批复详情页.md</code></li>
 <li><code>source:thoughts-v2-current/v2.3.x/采集端/【采集端】【任务列表】工单、工单批复、里程碑批复任务列表.md</code></li>
+<li><code>source:thoughts-v2-current/v2.9/运营端/【运营端、贸易端、采集端】工单批复设置，批复后可在原工单继续采集.md</code></li>
 </ul>
-<details class="source-section" open><summary>需求来源 (2)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【订单详情】工单&里程碑批复操作</td><td><span class="source-badge">v2.2.x</span></td><td>贸易端</td><td>订单详情</td><td>2026-09-04</td></tr><tr><td>【采集端】【任务详情页】工单、工单批复、里程碑批复详情页</td><td><span class="source-badge">v2.3.x</span></td><td>采集端</td><td>任务详情页</td><td>2026-09-04</td></tr></table></details>
+<details class="source-section" open><summary>需求来源 (3)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【订单详情】工单&里程碑批复操作</td><td><span class="source-badge">v2.2.x</span></td><td>贸易端</td><td>订单详情</td><td>2026-09-04</td></tr><tr><td>【采集端】【任务详情页】工单、工单批复、里程碑批复详情页</td><td><span class="source-badge">v2.3.x</span></td><td>采集端</td><td>任务详情页</td><td>2026-09-04</td></tr><tr><td>【运营端、贸易端、采集端】工单批复设置，批复后可在原工单继续采集</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>运营端、贸易端、采集端</td><td>2026-12-10</td></tr></table></details>
   </article>
 </body>
 </html>

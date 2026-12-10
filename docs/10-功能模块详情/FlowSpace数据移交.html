@@ -97,17 +97,23 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <tbody>
 <tr>
 <td>主团队</td>
-<td>主团队成员数据、各协作团队成员数据，无论成员是否已移出当前 FlowSpace</td>
-<td>当前 FlowSpace 内的主团队成员、各协作团队成员</td>
+<td>主团队及各级协作团队在其权限范围内可移交的数据，包含移出 FlowSpace 后仍有存量任务的团队或成员</td>
+<td>当前 FlowSpace 内的有效成员，选择二级接收时明确对应一级归属</td>
 </tr>
 <tr>
-<td>协作团队</td>
-<td>本协作团队下成员数据，无论成员是否已移出当前 FlowSpace</td>
-<td>当前 FlowSpace 内的本协作团队成员</td>
+<td>一级协作</td>
+<td>本队及直属二级范围内可移交的任务，按具体归属定位</td>
+<td>本队及有效直属二级范围内的接收方</td>
+</tr>
+<tr>
+<td>二级协作</td>
+<td>当前二级归属下本队可移交的任务</td>
+<td>本队有效成员，保留原一级归属</td>
 </tr>
 </tbody>
 </table>
 <p>数据移交有独立入口。移交时可见其管理范围内的成员数据，但不改变执行人在订单列表中的日常可见数据范围。</p>
+<p>当同一处理人同时通过多个协作身份承接任务，只移交所选身份下的任务。移交结果和记录展示原归属与新归属，其他有效身份不变。详见 <a href="./FlowSpace二级协作团队.md">FlowSpace 二级协作团队</a>。</p>
 <h2 id="4">4. 权限与入口</h2>
 <p>数据移交入口位于当前 FlowSpace 的 <code>FlowSpace 管理 &gt; 数据移交</code>。拥有数据移交权限的成员可看到入口，页面包含 <code>发起移交</code> 和 <code>移交记录</code> 两个页签。</p>
 <p>需要新增以下权限点：</p>
@@ -251,7 +257,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <ul>
 <li>订单负责人默认不直接赋予订单权限，需通过自定义权限条件配置；移交后命中该条件的列表可见范围和权限缓存是否需要立即刷新，仍需结合权限服务实现确认。</li>
 </ul>
-<details class="source-section" open><summary>需求来源 (1)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】FS 数据移交</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr></table></details>
+<details class="source-section" open><summary>需求来源 (2)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】FS 数据移交</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr><tr><td>【QC】FS设置：二级协作团队</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>QC</td><td>2026-12-10</td></tr></table></details>
   </article>
 </body>
 </html>

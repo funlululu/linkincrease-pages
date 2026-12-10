@@ -80,7 +80,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>允许协作团队增配负责人的里程碑。</li>
 </ul>
 <p>“允许协作团队增配负责人的里程碑”只控制协作团队能否在对应里程碑继续增加负责人，不影响主团队下发任务，也不影响对接人按已有权限指派任务。自定义角色的数据范围字段只能选择用户可见的订单主表单字段，以及上述已授权里程碑中可见的表单字段；数据围栏隐藏字段不得作为条件。授权里程碑或字段变化后需重新计算条件，已移除字段对应条件失效。</p>
-<p>添加协作团队到 FlowSpace 时，协作团队拥有者默认成为该 FlowSpace 的对接人。链主方删除协作团队后，该协作团队所有成员在当前 FlowSpace 相关业务数据不可查看，任务中心相关工单隐藏，相关邮件和消息跳转提示暂无权限。</p>
+<p>团队首次加入 FlowSpace 时，团队拥有者默认成为该 FlowSpace 的对接人。团队同时具有一级、二级或多个二级归属时，共用一套协作角色、数据围栏、协作里程碑、成员和对接人。移除单一归属时，按剩余有效指派判定订单、工单、批复、历史、导出及旧消息跳转权限；失去全部权限来源后，相关业务数据和任务不可见。身份关系与例外详见 <a href="../10-功能模块详情/FlowSpace二级协作团队.md">FlowSpace 二级协作团队</a>。</p>
 <h2 id="4">4. 协作团队角色权限点</h2>
 <table>
 <thead>
@@ -119,17 +119,17 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <tr>
 <td>里程碑权限</td>
 <td>工单采集/指派</td>
-<td>指派或修改本团队工单采集成员，可按工单采集表单拆分处理人，也可处理相关采集任务</td>
+<td>在当前身份可管理范围内按工单采集表单指派，或处理相关采集任务</td>
 </tr>
 <tr>
 <td>里程碑权限</td>
 <td>工单批复/指派</td>
-<td>指派或修改本团队工单批复成员，也可处理相关批复任务</td>
+<td>在当前身份可管理范围内指派，或处理相关工单批复任务</td>
 </tr>
 <tr>
 <td>里程碑权限</td>
 <td>里程碑批复/指派</td>
-<td>指派或修改本团队里程碑批复成员，也可处理相关批复任务</td>
+<td>在当前身份可管理范围内指派，或处理相关里程碑批复任务</td>
 </tr>
 </tbody>
 </table>
@@ -152,7 +152,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 </tr>
 </tbody>
 </table>
-<p>协作方自定义订单范围是在“参与协作订单”的基础上收窄，不是跨越链主方授权范围的扩权。</p>
+<p>协作方自定义订单范围是在“参与协作订单”的基础上收窄，不是跨越链主方授权范围的扩权。协作方字段可按当前团队、当前团队下有效直属二级或有权的具体协作身份匹配，固定关系失效后相关条件不满足。</p>
 <h2 id="6">6. 勾选联动规则</h2>
 <ul>
 <li>勾选工单采集/指派、工单批复/指派时，需要同时勾选查看工单。</li>
@@ -177,9 +177,9 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>删除最后一名对接人时不可删除，提示至少保留一名对接人。</li>
 <li>删除成员后，该成员当前 FlowSpace 相关业务数据不可查看；任务中心相关工单隐藏；相关邮件、消息跳转提示暂无权限。</li>
 <li>删除成员后，如该成员仍持有可移交数据，拥有数据移交权限的成员进入 FlowSpace 时需要看到待移交提醒。</li>
-<li>工单采集按表单指派时，处理人只能从当前协作团队且已加入当前 FlowSpace 的成员中选择。</li>
-<li>同一张采集表单不能同时选择协作团队负责人和具体成员。</li>
-<li>协作团队只能调整本团队负责的表单处理人；同一表单上其他团队成员或主团队处理人不可被本团队修改。</li>
+<li>工单采集按表单、两类批复按任务指派。一级可在权限范围内指派本队成员及本队直属二级，二级身份只能从本队成员中选择，保留原一级归属。</li>
+<li>同一张采集表单的同一协作身份下，协作团队负责人与具体成员择一。</li>
+<li>一级只能调整本队及本队直属二级归属下的指派，二级仅能调整当前身份中本队的指派。其他归属的指派保留。</li>
 <li>清空本团队某表单处理人后，该表单回到待指派状态；保存时需整体校验成员有效性、指派权限、订单范围、工单状态和表单范围。</li>
 </ul>
 <h2 id="9">9. 审计要求</h2>
@@ -196,7 +196,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>“对接人”“有指派权限成员”“任务实际处理人”在所有通知和任务列表中的边界需要继续校验。</li>
 <li>链主方删除协作里程碑权限时，协作团队历史任务和历史记录是否保留完整可见，需要补规则。</li>
 </ul>
-<details class="source-section" open><summary>需求来源 (6)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【SCCS设置】</td><td><span class="source-badge">v2.1.x</span></td><td>贸易端</td><td>SCCS设置</td><td>2026-09-04</td></tr><tr><td>【贸易端】【协作SCCS设置】</td><td><span class="source-badge">v2.1.x</span></td><td>贸易端</td><td>协作SCCS设置</td><td>2026-09-04</td></tr><tr><td>【贸易端】【操作日志】所有设置类功能</td><td><span class="source-badge">V2.4.x</span></td><td>贸易端</td><td>操作日志</td><td>2026-09-04</td></tr><tr><td>【贸易端】FS 数据移交</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr><tr><td>【贸易端】协作团队可分表单设置不同处理人</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-28</td></tr><tr><td>【贸易端】FS协作团队权限优化</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>贸易端</td><td>2026-10-30</td></tr></table></details>
+<details class="source-section" open><summary>需求来源 (7)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【SCCS设置】</td><td><span class="source-badge">v2.1.x</span></td><td>贸易端</td><td>SCCS设置</td><td>2026-09-04</td></tr><tr><td>【贸易端】【协作SCCS设置】</td><td><span class="source-badge">v2.1.x</span></td><td>贸易端</td><td>协作SCCS设置</td><td>2026-09-04</td></tr><tr><td>【贸易端】【操作日志】所有设置类功能</td><td><span class="source-badge">V2.4.x</span></td><td>贸易端</td><td>操作日志</td><td>2026-09-04</td></tr><tr><td>【贸易端】FS 数据移交</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr><tr><td>【贸易端】协作团队可分表单设置不同处理人</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-28</td></tr><tr><td>【贸易端】FS协作团队权限优化</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>贸易端</td><td>2026-10-30</td></tr><tr><td>【QC】FS设置：二级协作团队</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>QC</td><td>2026-12-10</td></tr></table></details>
   </article>
 </body>
 </html>

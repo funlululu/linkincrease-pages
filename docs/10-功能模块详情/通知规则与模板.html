@@ -192,19 +192,34 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <td>需与账号安全验证逻辑保持一致</td>
 </tr>
 <tr>
+<td><code>create_work_order_insider</code></td>
+<td>工单采集待处理</td>
+<td>创建工单给主团队成员或修改采集人时向新增采集人发待办，可同时走工单邮件模板。协作团队创建、指派归入同组，接收人按协作关系和指派权限过滤。</td>
+</tr>
+<tr>
+<td><code>work_order_review_task</code></td>
+<td>工单批复待处理</td>
+<td>创建工单批复任务或修改批复人时通知新增处理人。协作团队创建和指派归入同组。来源表标为不同时发邮件。</td>
+</tr>
+<tr>
+<td><code>milestone_review_task</code></td>
+<td>里程碑批复待处理</td>
+<td>创建里程碑批复任务或修改批复人时通知新增处理人。协作团队创建和指派归入同组。来源表标为不同时发邮件。</td>
+</tr>
+<tr>
 <td><code>work_order_collection</code></td>
-<td>工单采集站内通知</td>
-<td>创建、指派、改派、待处理状态变更均可能触发</td>
+<td>工单采集提交结果通知</td>
+<td>采集提交后通知工单发起人。发起人和采集人相同不发，发起人是工单批复人时按批复人身份收待处理消息。</td>
 </tr>
 <tr>
 <td><code>work_order_reviewed</code></td>
-<td>工单批复站内通知</td>
-<td>需要区分待批复、已批复、退回或取消</td>
+<td>工单批复结果通知</td>
+<td>批复后通知采集人及发起人。同人情形按采集人身份通知及抑制规则去重，批复人不收到自己触发的结果通知。</td>
 </tr>
 <tr>
 <td><code>milestone_reviewed</code></td>
-<td>里程碑批复站内通知</td>
-<td>需要关联里程碑和订单状态</td>
+<td>里程碑批复结果通知</td>
+<td>里程碑批复提交后通知工单发起人，可以有多人。发起人和里程碑批复人相同不发。</td>
 </tr>
 <tr>
 <td><code>work_order_dynamic</code></td>
@@ -239,15 +254,16 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <tr>
 <td><code>members_join_team</code></td>
 <td>成员加入团队</td>
-<td>通知团队管理员或相关成员</td>
+<td>通知被邀请成员</td>
 </tr>
 <tr>
 <td><code>assign_work_order</code></td>
-<td>工单指派</td>
-<td>需和工单采集/批复任务状态保持一致</td>
+<td>协作团队采集指派</td>
+<td>来源标为并入工单采集待处理。向被指派的采集人通知，指派人和被指派人相同不发。</td>
 </tr>
 </tbody>
 </table>
+<p>工单采集或批复任务取消、里程碑批复任务取消对应的消息模板，在当前来源中标为关闭。</p>
 <h2 id="5">5. 跳转与权限</h2>
 <ul>
 <li>站内通知和邮件链接进入业务对象前，必须重新校验用户身份、团队、FlowSpace、订单、工单和表单权限。</li>
@@ -290,6 +306,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 </tr>
 </tbody>
 </table>
+<p>原工单继续采集时，采集提交与批复沿用既有通知。本期新增的开启、关闭等动作暂不增加站内或邮件通知。见<a href="./工单批复后继续采集.md">工单批复后继续采集</a>。</p>
 <h2 id="7">7. 待确认问题</h2>
 <ul>
 <li>已废弃或中断序号的历史模板是否需要单独建立“停用模板清单”。</li>
@@ -299,8 +316,9 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <h2 id="8">8. 来源需求</h2>
 <ul>
 <li><code>source:thoughts-v2-current/邮件、短信、通知规则及模板.md</code></li>
+<li><code>source:thoughts-v2-current/v2.9/运营端/【运营端、贸易端、采集端】工单批复设置，批复后可在原工单继续采集.md</code></li>
 </ul>
-<details class="source-section" open><summary>需求来源 (1)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>邮件、短信、通知规则及模板</td><td><span class="source-badge">common</span></td><td>未识别</td><td></td><td>2026-09-17</td></tr></table></details>
+<details class="source-section" open><summary>需求来源 (2)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>邮件、短信、通知规则及模板</td><td><span class="source-badge">common</span></td><td>未识别</td><td></td><td>2026-12-10</td></tr><tr><td>【运营端、贸易端、采集端】工单批复设置，批复后可在原工单继续采集</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>运营端、贸易端、采集端</td><td>2026-12-10</td></tr></table></details>
   </article>
 </body>
 </html>

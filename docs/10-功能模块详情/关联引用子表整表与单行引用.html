@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>关联引用子表整表与单行引用 - Linkincrease 知识库</title>
+  <base href="/linkincrease-pages/">
+  <style>
+:root {
+  --bg:#f8faff; --text:#172033; --muted:#64748b; --faint:#94a3b8;
+  --line:#dfe8f5; --line-strong:#c8d8ed; --accent:#0878dc;
+  --accent-soft:#e5f2ff; --code:#edf4fc; --panel:#fff; --soft:#f3f7fd;
+}
+* { box-sizing:border-box; }
+html { min-height:100%; }
+body { margin:0; color:var(--text); background:var(--bg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.78; }
+.back-link { display:block; padding:12px 16px; color:#0566c2; text-decoration:none; font-size:14px; border-bottom:1px solid var(--line); }
+.back-link:hover { background:var(--soft); }
+article { max-width:940px; margin:0 auto; padding:44px 52px 88px; background:var(--bg); }
+article h1, article h2, article h3, article h4 { color:var(--text); line-height:1.25; letter-spacing:0; }
+article h1 { margin:0 0 22px; font-family:Georgia,"Times New Roman","Songti SC",serif; font-size:40px; font-weight:700; }
+article h2 { margin:38px 0 14px; padding-top:6px; border-top:1px solid var(--line); font-size:23px; font-weight:680; }
+article h3 { margin:26px 0 10px; font-size:18px; font-weight:680; }
+article h4 { margin:22px 0 8px; font-size:16px; font-weight:650; }
+article p, article li { color:var(--text); font-size:15px; line-height:1.78; }
+article p { margin:10px 0; }
+article ul, article ol { padding-left:1.45em; margin:10px 0 16px; }
+article li + li { margin-top:4px; }
+article a { color:#0566c2; text-decoration:underline; text-decoration-color:#9bc9f1; text-underline-offset:3px; }
+article blockquote { margin:18px 0; padding:2px 0 2px 16px; color:var(--muted); border-left:3px solid var(--line-strong); }
+article table { display:block; width:100%; margin:18px 0 24px; overflow:auto; border-collapse:collapse; font-size:14px; }
+article th, article td { min-width:120px; border:1px solid var(--line); padding:8px 10px; vertical-align:top; line-height:1.55; background:var(--panel); }
+article th { color:#344761; background:var(--soft); font-weight:650; }
+article code { padding:2px 5px; border-radius:4px; background:var(--code); color:#075fad; font-size:.92em; }
+article pre { margin:18px 0; padding:16px; overflow:auto; border:1px solid #203b5b; border-radius:8px; background:#10243e; color:#edf6ff; }
+article pre code { padding:0; background:transparent; color:inherit; }
+@media (max-width:900px) { article { padding:30px 20px 72px; } article h1 { font-size:31px; } article h2 { font-size:21px; } }
+</style>
+</head>
+<body>
+  <a class="back-link" href="/linkincrease-pages/index.html">← 返回 Linkincrease 知识库</a>
+  <article>
+<h1 id="_1">关联引用子表整表与单行引用</h1>
+<h2 id="1">1. 功能定位</h2>
+<p>填报表单时，关联引用可按业务模板配置带入来源子表的全部行，或从其中选一行带入。例如，检验预定工单记录了多条受理信息，后续工单可只引用本次实际采用的受理记录及其报告号、检验日期。</p>
+<h2 id="2">2. 运营端配置</h2>
+<p>在业务模板表单设计器的「组件属性 → 基础设置 → 属性配置 → 关联字段」下，只有已添加的关联子表显示「子表引用方式」。每张关联子表独立配置，同一张子表只能选择一种方式。</p>
+<table>
+<thead>
+<tr>
+<th>引用方式</th>
+<th>带入规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整表引用</td>
+<td>带入当前来源记录中该子表的全部行。新增子表和未设置引用方式的旧模板默认采用整表引用。</td>
+</tr>
+<tr>
+<td>单行引用</td>
+<td>用户从当前来源记录的该子表中选择一行，带入所选行的各列。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 贸易端引用与更换</h2>
+<p>适用于订单详情中的表单查看、编辑与工单填报。组件未建立引用时，来源栏下方显示「尚未引用数据」及引用按钮。按钮沿用自定义文案规则，弹窗标题使用同一文案。</p>
+<p>首次打开弹窗时默认定位第一条可引用记录。左侧列表显示可引用记录数并突出当前记录。有更新时间时，在名称下显示「最后更新 MM-DD HH:mm」。</p>
+<table>
+<thead>
+<tr>
+<th>配置来源</th>
+<th>组件来源栏</th>
+<th>候选列表与显示名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>订单信息</td>
+<td>订单信息</td>
+<td>来源订单 · 1，候选名称使用订单码</td>
+</tr>
+<tr>
+<td>工单（含工单批复）</td>
+<td>里程碑名称</td>
+<td>来源工单 · 记录数，候选名称为「里程碑名称 · 工单名称」</td>
+</tr>
+<tr>
+<td>里程碑批复</td>
+<td>里程碑批复 · 里程碑名称</td>
+<td>来源批复 · 1，候选名称为「里程碑名称 · 里程碑批复」</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>整表引用沿用原有整表逻辑。每张有候选行的单行引用子表均须选择一行，未选齐时确认按钮置灰。首次引用时，即使仅有一个候选行也须手动选择。</li>
+<li>来源子表为 0 行时显示「当前来源子表没有行数据。」两种模式均可确认并带入 0 行。</li>
+<li>已引用且可编辑时显示「更换引用」。打开弹窗后优先定位原来源，并勾选仍有效的原引用行。确认后整体替换组件引用值，提示「已更换引用数据」。</li>
+<li>执行「清空」会移除当前组件的全部引用值，恢复未引用状态，提示「已清空当前来源的引用」。</li>
+</ul>
+<h2 id="4">4. 采集端引用</h2>
+<p>采集端在任务详情的工单采集中按配置选择来源记录和子表行。来源正文仅定义该能力范围，采集端的界面与具体操作细节仍待需求文档补充。</p>
+<h2 id="5">5. 来源需求</h2>
+<ul>
+<li><code>source:thoughts-v2-current/v2.9/运营端/【运营端】【贸易端】【采集端】关联引用优化-子表整表与单行引用.md</code></li>
+</ul>
+<details class="source-section" open><summary>需求来源 (1)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【运营端】【贸易端】【采集端】关联引用优化-子表整表与单行引用</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>运营端</td><td>2026-12-02</td></tr></table></details>
+  </article>
+</body>
+</html>

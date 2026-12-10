@@ -71,7 +71,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 </tr>
 </tbody>
 </table>
-<p>当前后续规划中提到执行状态可能先只保留成功和失败，部分成功是否启用需要确认。</p>
+<p>“更新状态”的同一步操作中，多个里程碑状态变更同时有成功和失败时，列表显示“部分成功”。其他情况沿用既有汇总口径，各目标的具体结果可在详情中展开。</p>
 <h2 id="3">3. 日志详情</h2>
 <table>
 <thead>
@@ -105,9 +105,19 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <td>更新数据</td>
 <td>被更新记录、更新字段及变更前后值</td>
 </tr>
+<tr>
+<td>更新状态</td>
+<td>执行时的配置、命中数量、逐项状态变化和结果</td>
+</tr>
 </tbody>
 </table>
 <p>操作人可能是团队成员、协作方成员或自动程序。自动程序头像为机器人，名称为具体触发程序。</p>
+<p>“更新状态”日志详情包含两部分：</p>
+<ul>
+<li>流程设置展示目标对象、动作和目标状态。定时任务展示订单筛选条件与命中订单数，指定工单时展示工单筛选条件与全部命中订单下的命中工单总数。</li>
+<li>执行记录按订单标识分组，逐项展示变更项、执行前、执行后、结果和说明。里程碑逐项列出，工单逐张标明所属里程碑和工单名称。成功、跳过、失败、未执行分别记录，混合结果展示各结果数量。</li>
+</ul>
+<p>按执行时的配置和数据保留日志。原因改名或规则修改后，历史日志仍展示执行时的内容。</p>
 <h2 id="4">4. 运营端自动化记录</h2>
 <p>运营端 FlowSpace 管理中存在自动化记录模块，用于平台侧追踪自动化任务全生命周期。</p>
 <p>筛选项：</p>
@@ -118,6 +128,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>触发时间、执行时间。</li>
 </ul>
 <p>列表字段包括 FlowSpace、所属团队、订单、自动化名称、触发类型、触发数据、触发时间、执行动作、执行状态、执行结果摘要和执行时间。</p>
+<p>“更新状态”纳入运营端自动化记录的执行动作和结果摘要，沿用现有列表、筛选与查看权限。</p>
 <h2 id="5">5. 系统自动执行日志</h2>
 <p>需要纳入系统自动执行记录的能力：</p>
 <ul>
@@ -142,6 +153,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>更新工单：按采集和批复分别增加动态。</li>
 <li>更新里程碑批复：里程碑批复动态增加编辑记录。</li>
 <li>更新订单基本信息：订单跟踪记录增加编辑订单。</li>
+<li>更新状态：订单与里程碑变更写入订单跟踪，完成订单可追溯级联里程碑。终止与还原采集写入工单动态，还原时记原因。业务留痕保存自动化身份、目标、动作、前后状态、时间和关联执行记录，与真实状态写入一致提交。跳过、失败记录在执行日志中。</li>
 </ul>
 <h2 id="7">7. 待确认问题</h2>
 <ul>
@@ -149,7 +161,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>运营端自动化记录与贸易端执行日志是否共用同一数据模型。</li>
 <li>系统自动执行失败是否有重试、告警、人工处理入口。</li>
 </ul>
-<details class="source-section" open><summary>需求来源 (4)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【自动化】一期</td><td><span class="source-badge">V2.4.x</span></td><td>贸易端</td><td>自动化</td><td>2026-09-04</td></tr><tr><td>【运营端】【SCCS管理】SCCS自动化记录</td><td><span class="source-badge">V2.4.x</span></td><td>运营端</td><td>SCCS管理</td><td>2026-09-04</td></tr><tr><td>系统自动执行的相关操作日志</td><td><span class="source-badge">V2.4.x</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr><tr><td>平台自动计算、更新规则说明</td><td><span class="source-badge">common</span></td><td>未识别</td><td></td><td>2026-09-04</td></tr></table></details>
+<details class="source-section" open><summary>需求来源 (5)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【自动化】一期</td><td><span class="source-badge">V2.4.x</span></td><td>贸易端</td><td>自动化</td><td>2026-09-04</td></tr><tr><td>【运营端】【SCCS管理】SCCS自动化记录</td><td><span class="source-badge">V2.4.x</span></td><td>运营端</td><td>SCCS管理</td><td>2026-09-04</td></tr><tr><td>系统自动执行的相关操作日志</td><td><span class="source-badge">V2.4.x</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr><tr><td>平台自动计算、更新规则说明</td><td><span class="source-badge">common</span></td><td>未识别</td><td></td><td>2026-09-04</td></tr><tr><td>【贸易端】【自动化】更新状态</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>自动化</td><td>2026-12-02</td></tr></table></details>
   </article>
 </body>
 </html>

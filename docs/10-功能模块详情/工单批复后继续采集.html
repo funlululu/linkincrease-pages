@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>工单批复后继续采集 - Linkincrease 知识库</title>
+  <base href="/linkincrease-pages/">
+  <style>
+:root {
+  --bg:#f8faff; --text:#172033; --muted:#64748b; --faint:#94a3b8;
+  --line:#dfe8f5; --line-strong:#c8d8ed; --accent:#0878dc;
+  --accent-soft:#e5f2ff; --code:#edf4fc; --panel:#fff; --soft:#f3f7fd;
+}
+* { box-sizing:border-box; }
+html { min-height:100%; }
+body { margin:0; color:var(--text); background:var(--bg); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.78; }
+.back-link { display:block; padding:12px 16px; color:#0566c2; text-decoration:none; font-size:14px; border-bottom:1px solid var(--line); }
+.back-link:hover { background:var(--soft); }
+article { max-width:940px; margin:0 auto; padding:44px 52px 88px; background:var(--bg); }
+article h1, article h2, article h3, article h4 { color:var(--text); line-height:1.25; letter-spacing:0; }
+article h1 { margin:0 0 22px; font-family:Georgia,"Times New Roman","Songti SC",serif; font-size:40px; font-weight:700; }
+article h2 { margin:38px 0 14px; padding-top:6px; border-top:1px solid var(--line); font-size:23px; font-weight:680; }
+article h3 { margin:26px 0 10px; font-size:18px; font-weight:680; }
+article h4 { margin:22px 0 8px; font-size:16px; font-weight:650; }
+article p, article li { color:var(--text); font-size:15px; line-height:1.78; }
+article p { margin:10px 0; }
+article ul, article ol { padding-left:1.45em; margin:10px 0 16px; }
+article li + li { margin-top:4px; }
+article a { color:#0566c2; text-decoration:underline; text-decoration-color:#9bc9f1; text-underline-offset:3px; }
+article blockquote { margin:18px 0; padding:2px 0 2px 16px; color:var(--muted); border-left:3px solid var(--line-strong); }
+article table { display:block; width:100%; margin:18px 0 24px; overflow:auto; border-collapse:collapse; font-size:14px; }
+article th, article td { min-width:120px; border:1px solid var(--line); padding:8px 10px; vertical-align:top; line-height:1.55; background:var(--panel); }
+article th { color:#344761; background:var(--soft); font-weight:650; }
+article code { padding:2px 5px; border-radius:4px; background:var(--code); color:#075fad; font-size:.92em; }
+article pre { margin:18px 0; padding:16px; overflow:auto; border:1px solid #203b5b; border-radius:8px; background:#10243e; color:#edf6ff; }
+article pre code { padding:0; background:transparent; color:inherit; }
+@media (max-width:900px) { article { padding:30px 20px 72px; } article h1 { font-size:31px; } article h2 { font-size:21px; } }
+</style>
+</head>
+<body>
+  <a class="back-link" href="/linkincrease-pages/index.html">← 返回 Linkincrease 知识库</a>
+  <article>
+<h1 id="_1">工单批复后继续采集</h1>
+<p>当工单需要补充资料或更正数据时，经授权的批复人可以随批复开启下一轮采集，也可以在批复后单独重新开启。采集继续在原工单内进行，按原分工恢复，保留工单编号和历史批复。后续提交采集数据后，批复人可核对更新并再次批复。</p>
+<h2 id="1">1. 运营端配置</h2>
+<p>在业务模板设计的里程碑属性中，将「工单批复」设为「需要」后展示「允许批复后继续采集」开关。新配置默认关闭，存量配置缺少该字段时也按关闭处理。「工单批复」设为「不需要」时隐藏开关，业务端关闭此能力。</p>
+<h2 id="2">2. 贸易端操作</h2>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>操作与结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>批复页底部</td>
+<td>里程碑启用能力时可选择批复后的采集状态。开关关闭显示「批复后工单不可继续采集」，开启显示「批复后工单可继续采集」。开启后确定，保存本次批复及对应采集数据，在原工单开启下一轮采集，提示「批复已提交，工单可继续采集」。关闭后按原流程提交。</td>
+</tr>
+<tr>
+<td>订单详情「批复」下拉</td>
+<td>已成功批复且当前采集关闭时，有操作权限的批复人可选择「重新开启采集」，并二次确认。无需填写说明、选择表单或重新指派。</td>
+</tr>
+<tr>
+<td>工单操作区</td>
+<td>开启后，有可编辑表单的原采集人恢复采集按钮，按钮名称取里程碑配置。有批复权限的用户继续使用原批复入口。</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>工单情况</th>
+<th>贸易端状态文案</th>
+<th>人员与时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>尚无成功批复</td>
+<td>状态提示留空</td>
+<td>原批复栏时间显示「—」</td>
+</tr>
+<tr>
+<td>已批复，采集已关闭</td>
+<td>工单已批复，采集已关闭</td>
+<td>最近一次成功批复的批复人及时间</td>
+</tr>
+<tr>
+<td>采集已开启，本轮尚无成功采集提交</td>
+<td>采集已重新开启</td>
+<td>本轮开启操作人及成功时间，随批复开启时取本次批复人</td>
+</tr>
+<tr>
+<td>本轮有采集提交成功，尚未再次批复</td>
+<td>采集数据已更新</td>
+<td>本轮最近一次成功提交采集的人员及时间</td>
+</tr>
+</tbody>
+</table>
+<p>采集关闭时隐藏采集按钮，原采集人可查看采集记录。已批复且采集关闭时展示关闭状态，包含里程碑未启用继续采集、当前用户仅可查看的情况。重新开启入口仍受里程碑有效配置和操作资格限制。</p>
+<p>工作台「我的任务」中，本轮开启后、尚无成功采集提交时，原采集卡恢复到「进行中」。本人已经提交过记录时进入「已处理」，尚未提交过时进入「待办」。已提交过批复的原批复人仍在「已处理」中打开原工单再次批复。</p>
+<h2 id="3">3. 采集端操作</h2>
+<ul>
+<li>在可编辑的工单批复详情页，里程碑启用能力且用户获准重新开启采集时，在固定提交栏上方展示开关。首次和再次批复均可使用，选择随本次提交生效。</li>
+<li>在工单已成功批复、当前采集关闭、里程碑有效配置已启用，且批复页签可编辑并有「提交」按钮时，可在「更多批复操作」选择「重新开启采集」并二次确认。</li>
+<li>工单详情顶部按当前状态展示一条状态和时间，随卡片一起折叠。提示不展示操作人头像及姓名。待首次批复时不增加状态提示，采集关闭时取最近成功批复时间，重新开启后尚无提交时取本轮开启成功时间，采集已更新时取本轮最近一次成功提交时间。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>关闭采集后</th>
+<th>重新开启后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工单采集</td>
+<td>原采集卡在「已完成」，显示「已批复」及最近一次成功批复时间</td>
+<td>本轮未有成功采集提交时，原卡回到「进行中」。本人已经提交过记录时在「已处理」，否则在「待办」。卡底显示「采集已重新开启」及本轮开启时间。</td>
+</tr>
+<tr>
+<td>工单批复</td>
+<td>已提交的原批复任务在「进行中 → 已处理」</td>
+<td>原任务仍在「进行中 → 已处理」。本轮已有采集提交、尚未再批复时，在原批复卡显示「采集已更新」及本轮最近一次成功提交时间，批复摘要继续保留最近一次成功批复时间。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 数据、权限与通知</h2>
+<ul>
+<li>开启后的新一轮采集使用原工单及原分工，保留已提交记录和历史批复。只向原分工中仍有可编辑表单的采集人恢复入口。复批使用有权限的原批复入口。</li>
+<li>默认关闭的配置、已关闭的采集状态和当前用户的查看权限，分别决定功能可用性、当前操作和展示。保留历史批复及其时间，支持在查看到更新采集数据的同时查阅上次批复。</li>
+<li>采集和批复沿用现有站内及邮件通知，开启采集等新增操作暂不新增通知。</li>
+</ul>
+<h2 id="5">5. 当前来源边界</h2>
+<p>原文未细化重新开启采集的角色权限项映射、本轮已更新后的采集卡分类、共享表单及自动化交互、草稿处理及新增审计事件。这些场景需以补充需求为准。</p>
+<h2 id="6">6. 来源需求</h2>
+<ul>
+<li><code>source:thoughts-v2-current/v2.9/运营端/【运营端、贸易端、采集端】工单批复设置，批复后可在原工单继续采集.md</code>，第 3.1 至 3.4 节。</li>
+</ul>
+<details class="source-section" open><summary>需求来源 (1)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【运营端、贸易端、采集端】工单批复设置，批复后可在原工单继续采集</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>运营端、贸易端、采集端</td><td>2026-12-10</td></tr></table></details>
+  </article>
+</body>
+</html>

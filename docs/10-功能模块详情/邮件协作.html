@@ -42,7 +42,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
   <article>
 <h1 id="_1">邮件协作</h1>
 <h2 id="1">1. 功能定位</h2>
-<p>邮件协作用于把工单采集任务通过邮件继续下发给平台外邮箱收集数据，解决工单采集只支持一级协作时的外部询价、填报和资料收集问题。邮件协作数据可回流到原工单，并可被工单采集人引用。</p>
+<p>邮件协作用于通过邮件把工单采集任务下发给平台外邮箱，满足外部询价、填报和资料收集。邮件协作数据可回流到原工单，并可被有权的工单采集人引用。</p>
 <h2 id="2">2. 数据共享范围</h2>
 <p>同一工单内，邮件协作数据以团队为单位共享。</p>
 <ul>
@@ -50,6 +50,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>同团队采集成员可引用这些邮件协作数据。</li>
 <li>引用时仅填充当前用户可编辑的表单或子表。</li>
 </ul>
+<p>同一发件团队以多个协作身份发出的邮件原文、附件和历史统一归该团队。主团队和一级团队的工单访问权限不包含这些原始邮件数据；已引用至正式工单的字段按工单权限查看。调整或移除协作身份后保留邮件历史，发件团队重新承接同一工单采集时，有权成员可继续查看。详见 <a href="./FlowSpace二级协作团队.md">FlowSpace 二级协作团队</a>。</p>
 <h2 id="3">3. 邮件协作列表</h2>
 <table>
 <thead>
@@ -138,7 +139,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>邮件发送“分别发送”与“共同接收同一封邮件”的最终产品规则需补入。</li>
 <li>邮件协作填写页切换语言和最后提交时间的更新项需要进一步拆明细。</li>
 </ul>
-<details class="source-section" open><summary>需求来源 (2)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【订单详情】邮件协作</td><td><span class="source-badge">v2.2.x</span></td><td>贸易端</td><td>订单详情</td><td>2026-09-04</td></tr><tr><td>【运营端】【用户-SCCS管理】邮件协作列表</td><td><span class="source-badge">v2.3.x</span></td><td>运营端</td><td>用户-SCCS管理</td><td>2026-09-04</td></tr></table></details>
+<details class="source-section" open><summary>需求来源 (3)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【订单详情】邮件协作</td><td><span class="source-badge">v2.2.x</span></td><td>贸易端</td><td>订单详情</td><td>2026-09-04</td></tr><tr><td>【运营端】【用户-SCCS管理】邮件协作列表</td><td><span class="source-badge">v2.3.x</span></td><td>运营端</td><td>用户-SCCS管理</td><td>2026-09-04</td></tr><tr><td>【QC】FS设置：二级协作团队</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>QC</td><td>2026-12-10</td></tr></table></details>
   </article>
 </body>
 </html>

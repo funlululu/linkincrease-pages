@@ -153,12 +153,17 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <tr>
 <td>工单采集</td>
 <td>当前工单采集人或协作方未指派前负责人/对接人</td>
-<td>工单未终止、未批复；里程碑未完成/取消</td>
+<td>工单可采集，未被终止；里程碑未完成/取消。已有批复时需按有效配置进入下一轮采集，并且当前人仍有可编辑表单。</td>
 </tr>
 <tr>
 <td>工单批复</td>
 <td>当前工单批复人或对应协作方有权限成员</td>
 <td>依模板配置和状态限制</td>
+</tr>
+<tr>
+<td>批复后继续采集</td>
+<td>获准重新开启采集的批复人</td>
+<td>里程碑启用「允许批复后继续采集」。可在提交批复时开启，或在已有成功批复且采集关闭时单独重新开启。</td>
 </tr>
 <tr>
 <td>里程碑批复</td>
@@ -196,7 +201,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>里程碑已完成。</li>
 <li>里程碑已取消。</li>
 <li>工单已终止采集。</li>
-<li>工单已批复。</li>
+<li>工单已批复且当前采集已关闭时，不能直接继续采集。</li>
 <li>工单已删除。</li>
 <li>当前处理人或可编辑表单权限已变化。</li>
 <li>多人并发提交后当前页面未刷新。</li>
@@ -204,6 +209,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <p>工单采集人、工单批复人和里程碑批复人可通过 FlowSpace 数据移交转给新的处理人。移交后历史数据状态不变；工单采集任务仅移交原处理人可编辑的表单，不移交整个工单。</p>
 <p>协作团队作为采集人时，可进一步按工单采集表单拆分处理人。主团队创建或修改工单时，同一张表单只能选择协作团队负责人或具体成员之一，不能同时选择负责人和成员。协作团队后续指派时，只能在本团队且已加入当前 FlowSpace 的成员范围内调整；非本团队表单和非本团队处理人不可修改。</p>
 <p>已终止采集的工单在满足权限和状态条件时可执行还原采集。还原只解除终止锁，不回滚业务数据；字段、子表、图片、附件、处理人、提交标识和历史记录保留，表单显隐、公式、任务归类和可编辑权限按当前配置重新计算。还原后允许再次终止，每轮终止和还原都需要保留独立事件。</p>
+<p>里程碑启用<a href="../10-功能模块详情/工单批复后继续采集.md">批复后继续采集</a>时，批复人可按权限在原工单开启下一轮采集，原分工和已提交历史保留。采集已经开启与是否存在历史批复分别判断。</p>
 <h2 id="7">7. 字段、表单与校验</h2>
 <p>创建工单时：</p>
 <ul>
@@ -226,7 +232,8 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>提交后更新头像提交标识、动态、历史记录和完成度。</li>
 <li>工单采集表单支持“共享表单数据”和“复制数据”。共享组内任一成员工单保存后同步整组，复制只覆盖来源表单当前数据，目标后续按普通表单继续编辑。</li>
 <li>表单共享/复制仅限同一 FlowSpace 和兼容模板；首期不支持工单批复表单和里程碑批复表单。</li>
-<li>共享表单禁止导入、批量编辑、API 和自动化直接写入；同步后按目标工单公式和字段显隐重新计算业务有效值。</li>
+<li>共享表单限制导入、批量编辑、API 和自动化直接写入，支持的入口和组级校验见<a href="../10-功能模块详情/工单表单互用与复制.md">工单表单共享与复制</a>。共享的普通字段同步到组内成员，跨表单公式按各成员订单及工单独立计算和保存。锁定时冻结每个成员的公式结果。</li>
+<li>跨订单复制时，订单内关联引用留空并从当前订单重选，其他可复制字段照常填入。保存或提交时校验必填。</li>
 </ul>
 <h2 id="8">8. 通知、日志与审计</h2>
 <p>需要记录和通知的事件包括：</p>
@@ -245,7 +252,7 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li>工单采集人、工单批复人、里程碑批复人移交。</li>
 <li>工单表单共享组创建、成员加入、退出、锁定、解散、同步失败和复制覆盖。</li>
 </ul>
-<p>通知渠道包括站内消息、邮件和短信。通知模板、模板 code 和通道边界见 <a href="../10-功能模块详情/通知规则与模板.md">通知规则与模板</a>。</p>
+<p>通知渠道包括站内消息、邮件和短信。批复后继续采集仍按既有采集和批复动作发送站内及邮件通知，重新开启采集暂不新增通知。通知模板、模板 code 和通道边界见 <a href="../10-功能模块详情/通知规则与模板.md">通知规则与模板</a>。</p>
 <h2 id="9">9. 异常与提示</h2>
 <p>需统一沉淀的提示：</p>
 <ul>
@@ -270,18 +277,18 @@ article pre code { padding:0; background:transparent; color:inherit; }
 <li><code>source:thoughts-v2-current/v2.3.x/采集端/【采集端】【任务详情页】工单、工单批复、里程碑批复详情页.md</code></li>
 <li><code>source:thoughts-v2-current/v2.3.x/采集端/【采集端】【任务列表】工单、工单批复、里程碑批复任务列表.md</code></li>
 <li><code>source:thoughts-v2-current/v2.8/贸易端/【贸易端】FS 数据移交.md</code></li>
-<li><code>source:thoughts-v2-current/v2.8/贸易端/【贸易端】【工单】表单互用、表单复制.md</code></li>
 <li><code>source:thoughts-v2-current/v2.8/贸易端/【贸易端】协作团队可分表单设置不同处理人.md</code></li>
 <li><code>source:thoughts-v2-current/v2.8/贸易端/【贸易端】表单数据共享、表单复制.md</code></li>
+<li><code>source:thoughts-v2-current/v2.9/贸易端/【QC】共享表单公式&amp;复制表单预览优化.md</code></li>
 <li><code>source:thoughts-v2-current/v2.8/贸易端/【贸易端】工单终止还原为采集状态.md</code></li>
+<li><code>source:thoughts-v2-current/v2.9/运营端/【运营端、贸易端、采集端】工单批复设置，批复后可在原工单继续采集.md</code></li>
 </ul>
 <h2 id="11">11. 待确认问题</h2>
 <ul>
 <li>工单批复后是否允许部分字段继续被自动化或资源库同步更新。</li>
-<li>跨订单工单表单复制遇到订单内关联引用时，首期阻止整表复制还是复制时跳过关联引用仍需确认。</li>
 <li>采集端与贸易端在所有状态限制上的提示是否完全一致。</li>
 </ul>
-<details class="source-section" open><summary>需求来源 (7)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【订单详情】工单&里程碑批复操作</td><td><span class="source-badge">v2.2.x</span></td><td>贸易端</td><td>订单详情</td><td>2026-09-04</td></tr><tr><td>【贸易端】【订单详情】查看&操作</td><td><span class="source-badge">v2.2.x</span></td><td>贸易端</td><td>订单详情</td><td>2026-09-04</td></tr><tr><td>【采集端】【任务详情页】工单、工单批复、里程碑批复详情页</td><td><span class="source-badge">v2.3.x</span></td><td>采集端</td><td>任务详情页</td><td>2026-09-04</td></tr><tr><td>【贸易端】FS 数据移交</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr><tr><td>【贸易端】工单终止还原为采集状态</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr><tr><td>【贸易端】协作团队可分表单设置不同处理人</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-28</td></tr><tr><td>【贸易端】表单数据共享、表单复制</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-11-09</td></tr></table></details>
+<details class="source-section" open><summary>需求来源 (9)</summary><table class="source-table"><tr><th>需求文档</th><th>版本</th><th>产品端</th><th>模块</th><th>更新时间</th></tr><tr><td>【贸易端】【订单详情】工单&里程碑批复操作</td><td><span class="source-badge">v2.2.x</span></td><td>贸易端</td><td>订单详情</td><td>2026-09-04</td></tr><tr><td>【贸易端】【订单详情】查看&操作</td><td><span class="source-badge">v2.2.x</span></td><td>贸易端</td><td>订单详情</td><td>2026-09-04</td></tr><tr><td>【采集端】【任务详情页】工单、工单批复、里程碑批复详情页</td><td><span class="source-badge">v2.3.x</span></td><td>采集端</td><td>任务详情页</td><td>2026-09-04</td></tr><tr><td>【贸易端】FS 数据移交</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr><tr><td>【贸易端】工单终止还原为采集状态</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-04</td></tr><tr><td>【贸易端】协作团队可分表单设置不同处理人</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-09-28</td></tr><tr><td>【贸易端】表单数据共享、表单复制</td><td><span class="source-badge">v2.8</span></td><td>贸易端</td><td>贸易端</td><td>2026-12-10</td></tr><tr><td>【QC】共享表单公式&复制表单预览优化</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>QC</td><td>2026-12-10</td></tr><tr><td>【运营端、贸易端、采集端】工单批复设置，批复后可在原工单继续采集</td><td><span class="source-badge">v2.9</span></td><td>贸易端</td><td>运营端、贸易端、采集端</td><td>2026-12-10</td></tr></table></details>
   </article>
 </body>
 </html>
